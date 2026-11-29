@@ -142,6 +142,7 @@
     }
 
     .note-rename-btn,
+    .note-share-btn,
     .note-delete-btn {
       flex: 0 0 auto;
       width: 20px;
@@ -163,15 +164,26 @@
     .note-item:hover .note-rename-btn,
     .note-item:focus-within .note-rename-btn,
     .note-item.active .note-rename-btn,
+    .note-item:hover .note-share-btn,
+    .note-item:focus-within .note-share-btn,
+    .note-item.active .note-share-btn,
     .note-item:hover .note-delete-btn,
     .note-item:focus-within .note-delete-btn,
     .note-item.active .note-delete-btn {
       opacity: 1;
     }
 
-    .note-rename-btn:hover {
+    .note-rename-btn:hover,
+    .note-share-btn:hover,
+    .folder-share-btn:hover {
       background: rgba(15, 23, 42, 0.08);
       color: #111827;
+    }
+
+    .note-share-btn.is-shared,
+    .folder-share-btn.is-shared {
+      color: #2563eb;
+      opacity: 1;
     }
 
     .note-delete-btn:hover,
@@ -1232,11 +1244,252 @@
       font-size: 12px;
       color: #6b7280;
     }
+
+    /* Sidebar user bar & shared section */
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-bottom: 1px solid #d9dde3;
+      background: #eef1f5;
+    }
+
+    .sidebar-username {
+      font-size: 13px;
+      font-weight: 600;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .sidebar-section-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 8px 6px;
+      margin-top: 2px;
+      border-radius: 5px;
+      cursor: pointer;
+      user-select: none;
+      color: #4b5563;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sidebar-section-header:hover {
+      background: #ebeff4;
+      color: #111827;
+    }
+
+    .sidebar-section-divider {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #d9dde3;
+    }
+
+    .sidebar-section-chevron {
+      width: 12px;
+      text-align: center;
+      font-size: 10px;
+      color: #6b7280;
+      flex: 0 0 12px;
+    }
+
+    .sidebar-section-title {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .sidebar-section-empty {
+      padding: 8px 12px 10px;
+      font-size: 12px;
+      color: #9ca3af;
+      font-style: italic;
+    }
+
+    .shared-badge {
+      flex: 0 0 auto;
+      font-size: 10px;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 1px 5px;
+      border-radius: 999px;
+    }
+
+    .note-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .note-meta-line .note-date {
+      margin-top: 0;
+    }
+
+    .note-owner-tag {
+      font-size: 11px;
+      color: #2563eb;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+
+    /* Auth screen */
+    .auth-screen {
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f3f5f8;
+      padding: 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border: 1px solid #d9dde3;
+      border-radius: 10px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      padding: 24px;
+    }
+
+    .auth-title {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .auth-subtitle {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 3px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+
+    .auth-tab {
+      flex: 1 1 50%;
+      border: none;
+      background: transparent;
+      color: #4b5563;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: #ffffff;
+      color: #111827;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-error {
+      font-size: 12.5px;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 5px;
+      padding: 8px 10px;
+    }
+
+    /* Share modal */
+    .share-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .share-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      background: #f9fafb;
+      font-size: 13px;
+    }
+
+    .share-empty {
+      font-size: 12.5px;
+      color: #6b7280;
+      font-style: italic;
+      padding: 6px 2px;
+    }
+
+    .share-feedback {
+      font-size: 12.5px;
+      color: #059669;
+    }
+
+    .share-feedback.error {
+      color: #b91c1c;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div id="auth-screen" class="auth-screen" hidden>
+    <div class="auth-card">
+      <h1 class="auth-title">Notes</h1>
+      <p class="auth-subtitle">Sign in to access your private and shared Markdown notes.</p>
+      <div class="auth-tabs" role="tablist">
+        <button id="auth-tab-login" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign In</button>
+        <button id="auth-tab-register" class="auth-tab" type="button" role="tab" aria-selected="false">Create Account</button>
+      </div>
+      <form id="auth-form" class="auth-form">
+        <div>
+          <label class="field-label" for="auth-username">Username</label>
+          <input id="auth-username" class="field-input" type="text" autocomplete="username" minlength="3" maxlength="32" required placeholder="e.g. alice">
+        </div>
+        <div>
+          <label class="field-label" for="auth-password">Password</label>
+          <input id="auth-password" class="field-input" type="password" autocomplete="current-password" minlength="4" maxlength="128" required placeholder="Enter password">
+        </div>
+        <div id="auth-error" class="auth-error" hidden></div>
+        <button id="auth-submit-btn" class="btn btn-primary" type="submit">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app" hidden>
     <aside id="sidebar" class="sidebar">
+      <div class="sidebar-user">
+        <span id="current-username" class="sidebar-username"></span>
+        <button id="logout-btn" class="btn btn-sm" type="button">Sign out</button>
+      </div>
       <div class="sidebar-search">
         <input id="search" type="search" placeholder="Search notes..." autocomplete="off" aria-label="Search notes">
         <button id="fold-all-btn" class="fold-all-btn" type="button" title="Fold all folders" aria-label="Fold all folders" hidden>&#9656;</button>
@@ -1281,7 +1534,7 @@
       <div class="modal-body">
         <div id="image-dropzone" class="upload-dropzone" tabindex="0" role="button">
           <div class="upload-dropzone-title">Click to choose an image or drag &amp; drop</div>
-          <div class="upload-dropzone-sub">PNG, JPEG, GIF, or WebP (max 10 MB) &mdash; saved to /images/user1/</div>
+          <div id="image-dropzone-sub" class="upload-dropzone-sub">PNG, JPEG, GIF, or WebP (max 10 MB)</div>
         </div>
         <input id="image-file-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
         <div>
@@ -1358,6 +1611,32 @@
     </div>
   </div>
 
+  <div id="share-modal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+      <div class="modal-header">
+        <h3 id="share-modal-title" class="modal-title">Share</h3>
+        <button id="share-modal-close" class="modal-close" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="share-modal-desc" class="img-editor-info"></div>
+        <form id="share-add-form" class="field-row">
+          <input id="share-username-input" class="field-input" type="text" placeholder="Enter username (e.g. bob)" autocomplete="off">
+          <button id="share-add-btn" class="btn btn-sm btn-primary" type="submit">Share</button>
+        </form>
+        <div id="share-feedback" class="share-feedback" hidden></div>
+        <div>
+          <span class="field-label">Shared with</span>
+          <ul id="share-users-list" class="share-list"></ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-actions">
+          <button id="share-modal-done" class="btn btn-sm" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="/static/vendor/marked.min.js"></script>
   <script src="/static/vendor/purify.min.js"></script>
   <script src="/static/vendor/turndown.min.js"></script>
@@ -1378,11 +1657,33 @@
       const LARGE_PREVIEW_DELAY_MS = 500;
       const TABS_STORAGE_KEY = "notes.openTabs";
       const FOLDED_STORAGE_KEY = "notes.foldedFolders";
+      const SECTIONS_STORAGE_KEY = "notes.foldedSections";
       const WS_RECONNECT_BASE_MS = 500;
       const WS_RECONNECT_MAX_MS = 5000;
       const WS_REQUEST_TIMEOUT_MS = 15000;
-      const DEFAULT_USER = "user1";
       const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+
+      const authScreenEl = document.getElementById("auth-screen");
+      const authTabLoginBtn = document.getElementById("auth-tab-login");
+      const authTabRegisterBtn = document.getElementById("auth-tab-register");
+      const authFormEl = document.getElementById("auth-form");
+      const authUsernameEl = document.getElementById("auth-username");
+      const authPasswordEl = document.getElementById("auth-password");
+      const authErrorEl = document.getElementById("auth-error");
+      const authSubmitBtn = document.getElementById("auth-submit-btn");
+      const appShellEl = document.getElementById("app-shell");
+      const currentUsernameEl = document.getElementById("current-username");
+      const logoutBtn = document.getElementById("logout-btn");
+      const imageDropzoneSubEl = document.getElementById("image-dropzone-sub");
+      const shareModalEl = document.getElementById("share-modal");
+      const shareModalTitleEl = document.getElementById("share-modal-title");
+      const shareModalDescEl = document.getElementById("share-modal-desc");
+      const shareModalCloseBtn = document.getElementById("share-modal-close");
+      const shareModalDoneBtn = document.getElementById("share-modal-done");
+      const shareAddFormEl = document.getElementById("share-add-form");
+      const shareUsernameInputEl = document.getElementById("share-username-input");
+      const shareFeedbackEl = document.getElementById("share-feedback");
+      const shareUsersListEl = document.getElementById("share-users-list");
 
       const sidebarEl = document.getElementById("sidebar");
       const searchEl = document.getElementById("search");
@@ -1423,17 +1724,13 @@
 
       const wideQuery = window.matchMedia("(min-width: 900px)");
 
+      let currentUser = null;
+      let authMode = "login";
+      let shareTarget = null;
       let notes = [];
       let folders = [];
       const foldedFolderIds = new Set();
-      try {
-        const savedFolded = JSON.parse(localStorage.getItem(FOLDED_STORAGE_KEY) || "[]");
-        if (Array.isArray(savedFolded)) {
-          for (const fid of savedFolded) {
-            if (Number.isInteger(fid)) foldedFolderIds.add(fid);
-          }
-        }
-      } catch {}
+      const foldedSections = new Set();
       let openTabIds = [];
       const tabDocs = new Map();
       let activeId = null;
@@ -1461,12 +1758,46 @@
       let activeImgResize = null;
 
       let ws = null;
+      let wsShouldReconnect = false;
       let wsInitialized = false;
       let wsInitializing = false;
       let wsReqSeq = 0;
       const wsPending = new Map();
       let wsReconnectTimer = null;
       let wsReconnectDelay = WS_RECONNECT_BASE_MS;
+
+      function getTabsStorageKey() {
+        return currentUser ? `${TABS_STORAGE_KEY}.${currentUser.id}` : TABS_STORAGE_KEY;
+      }
+
+      function getFoldedStorageKey() {
+        return currentUser ? `${FOLDED_STORAGE_KEY}.${currentUser.id}` : FOLDED_STORAGE_KEY;
+      }
+
+      function getSectionsStorageKey() {
+        return currentUser ? `${SECTIONS_STORAGE_KEY}.${currentUser.id}` : SECTIONS_STORAGE_KEY;
+      }
+
+      function loadFoldedFoldersForUser() {
+        foldedFolderIds.clear();
+        foldedSections.clear();
+        try {
+          const savedFolded = JSON.parse(localStorage.getItem(getFoldedStorageKey()) || "[]");
+          if (Array.isArray(savedFolded)) {
+            for (const fid of savedFolded) {
+              if (Number.isInteger(fid)) foldedFolderIds.add(fid);
+            }
+          }
+        } catch {}
+        try {
+          const savedSections = JSON.parse(localStorage.getItem(getSectionsStorageKey()) || "[]");
+          if (Array.isArray(savedSections)) {
+            for (const sec of savedSections) {
+              if (typeof sec === "string") foldedSections.add(sec);
+            }
+          }
+        } catch {}
+      }
 
       // Markdown + DOMPurify + Turndown setup
       marked.use({ gfm: true, breaks: true });
@@ -1947,9 +2278,18 @@
         scheduleAutosave();
       });
 
-      function formatDate(iso) {
-        const d = new Date(iso);
-        if (Number.isNaN(d.getTime())) return iso || "";
+      function formatDate(ts) {
+        if (ts === null || ts === undefined || ts === "") return "";
+        let d;
+        if (typeof ts === "number" && Number.isFinite(ts)) {
+          d = new Date(ts < 1e12 ? ts * 1000 : ts);
+        } else if (typeof ts === "string" && /^\d+$/.test(ts.trim())) {
+          const num = Number(ts.trim());
+          d = new Date(num < 1e12 ? num * 1000 : num);
+        } else {
+          d = new Date(ts);
+        }
+        if (Number.isNaN(d.getTime())) return String(ts || "");
         const datePart = d.toLocaleDateString("en-US", {
           month: "short",
           day: "numeric",
@@ -1970,10 +2310,8 @@
 
       function sortNotesNewestFirst() {
         notes.sort((a, b) => {
-          if (a.updated_at !== b.updated_at) {
-            return a.updated_at < b.updated_at ? 1 : -1;
-          }
-          return b.id - a.id;
+          const diff = Number(b.updated_at || 0) - Number(a.updated_at || 0);
+          return diff !== 0 ? diff : b.id - a.id;
         });
       }
 
@@ -1986,8 +2324,24 @@
 
       function saveFoldedFolders() {
         try {
-          localStorage.setItem(FOLDED_STORAGE_KEY, JSON.stringify(Array.from(foldedFolderIds)));
+          localStorage.setItem(getFoldedStorageKey(), JSON.stringify(Array.from(foldedFolderIds)));
         } catch {}
+      }
+
+      function saveFoldedSections() {
+        try {
+          localStorage.setItem(getSectionsStorageKey(), JSON.stringify(Array.from(foldedSections)));
+        } catch {}
+      }
+
+      function toggleSidebarSection(sectionName) {
+        if (foldedSections.has(sectionName)) {
+          foldedSections.delete(sectionName);
+        } else {
+          foldedSections.add(sectionName);
+        }
+        saveFoldedSections();
+        renderSidebar();
       }
 
       function updateFoldAllButton() {
@@ -2050,11 +2404,42 @@
         return svg;
       }
 
-      function buildNoteItemEl(note) {
+      function createShareSvg() {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("width", "12");
+        svg.setAttribute("height", "12");
+        svg.setAttribute("viewBox", "0 0 16 16");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.5");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.setAttribute("aria-hidden", "true");
+        for (const [cx, cy, r] of [
+          ["12", "3.5", "2"],
+          ["4", "8", "2"],
+          ["12", "12.5", "2"],
+        ]) {
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("cx", cx);
+          c.setAttribute("cy", cy);
+          c.setAttribute("r", r);
+          svg.appendChild(c);
+        }
+        for (const d of ["M5.8 7l4.4-2.5", "M5.8 9l4.4 2.5"]) {
+          const p = document.createElementNS(ns, "path");
+          p.setAttribute("d", d);
+          svg.appendChild(p);
+        }
+        return svg;
+      }
+
+      function buildNoteItemEl(note, showOwner = false) {
         const li = document.createElement("li");
         li.className = "note-item" + (note.id === activeId ? " active" : "");
         li.dataset.id = String(note.id);
-        li.draggable = true;
+        li.draggable = Boolean(note.is_owner);
         li.setAttribute("role", "option");
         li.setAttribute("aria-selected", note.id === activeId ? "true" : "false");
 
@@ -2075,26 +2460,192 @@
         renameBtn.title = "Rename note";
         renameBtn.setAttribute("aria-label", `Rename ${note.filename}`);
         renameBtn.textContent = "\u270E";
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.className = "note-delete-btn";
-        deleteBtn.type = "button";
-        deleteBtn.title = "Delete note";
-        deleteBtn.setAttribute("aria-label", `Delete ${note.filename}`);
-        deleteBtn.appendChild(createTrashSvg());
-
         actions.appendChild(renameBtn);
-        actions.appendChild(deleteBtn);
+
+        if (note.is_owner) {
+          const shareBtn = document.createElement("button");
+          shareBtn.className = "note-share-btn" + (note.share_count > 0 ? " is-shared" : "");
+          shareBtn.type = "button";
+          shareBtn.title = note.share_count > 0 ? `Shared (${note.share_count})` : "Share note";
+          shareBtn.setAttribute("aria-label", `Share ${note.filename}`);
+          shareBtn.appendChild(createShareSvg());
+          actions.appendChild(shareBtn);
+        }
+
+        const parentFolder =
+          note.folder_id != null ? folders.find((f) => f.id === note.folder_id) : null;
+        if (note.is_owner || (parentFolder && parentFolder.is_owner)) {
+          const deleteBtn = document.createElement("button");
+          deleteBtn.className = "note-delete-btn";
+          deleteBtn.type = "button";
+          deleteBtn.title = "Delete note";
+          deleteBtn.setAttribute("aria-label", `Delete ${note.filename}`);
+          deleteBtn.appendChild(createTrashSvg());
+          actions.appendChild(deleteBtn);
+        }
 
         nameRow.appendChild(nameEl);
         nameRow.appendChild(actions);
 
+        const metaLine = document.createElement("div");
+        metaLine.className = "note-meta-line";
+
         const dateEl = document.createElement("div");
         dateEl.className = "note-date";
         dateEl.textContent = formatDate(note.updated_at);
+        metaLine.appendChild(dateEl);
+
+        if (showOwner && !note.is_owner && note.owner_username) {
+          const ownerEl = document.createElement("span");
+          ownerEl.className = "note-owner-tag";
+          ownerEl.textContent = `@${note.owner_username}`;
+          metaLine.appendChild(ownerEl);
+        } else if (showOwner && note.is_owner && note.share_count > 0) {
+          const sharedEl = document.createElement("span");
+          sharedEl.className = "note-owner-tag";
+          sharedEl.textContent = `Shared (${note.share_count})`;
+          metaLine.appendChild(sharedEl);
+        }
 
         li.appendChild(nameRow);
-        li.appendChild(dateEl);
+        li.appendChild(metaLine);
+        return li;
+      }
+
+      function buildFolderGroupEl(folder, query, notesByFolder) {
+        const folderNotes = notesByFolder.get(folder.id) || [];
+        const folderNameMatches = query && folder.name.toLowerCase().includes(query);
+        if (query && folderNotes.length === 0 && !folderNameMatches) {
+          return null;
+        }
+        const displayNotes =
+          folderNameMatches && folderNotes.length === 0
+            ? notes.filter((n) => n.folder_id === folder.id)
+            : folderNotes;
+        const isFolded = !query && foldedFolderIds.has(folder.id);
+
+        const group = document.createElement("li");
+        group.className = "folder-group";
+        group.dataset.folderId = String(folder.id);
+
+        const header = document.createElement("div");
+        header.className = "folder-header";
+        header.setAttribute("role", "button");
+        header.setAttribute("aria-expanded", isFolded ? "false" : "true");
+
+        const chevron = document.createElement("span");
+        chevron.className = "folder-chevron";
+        chevron.textContent = isFolded ? "\u25B8" : "\u25BE";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "folder-name";
+        nameEl.textContent = folder.name;
+        nameEl.title = folder.is_owner
+          ? folder.name
+          : `${folder.name} (shared by @${folder.owner_username || "owner"})`;
+
+        const totalInFolder = notes.filter((n) => n.folder_id === folder.id).length;
+        const countEl = document.createElement("span");
+        countEl.className = "folder-count";
+        countEl.textContent = String(query ? displayNotes.length : totalInFolder);
+
+        const actions = document.createElement("span");
+        actions.className = "folder-actions";
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "folder-btn folder-add-note-btn";
+        addBtn.title = `New note in ${folder.name}`;
+        addBtn.setAttribute("aria-label", `New note in ${folder.name}`);
+        addBtn.textContent = "+";
+        actions.appendChild(addBtn);
+
+        if (folder.is_owner) {
+          const shareBtn = document.createElement("button");
+          shareBtn.type = "button";
+          shareBtn.className =
+            "folder-btn folder-share-btn" + (folder.share_count > 0 ? " is-shared" : "");
+          shareBtn.title =
+            folder.share_count > 0 ? `Shared (${folder.share_count})` : `Share ${folder.name}`;
+          shareBtn.setAttribute("aria-label", `Share ${folder.name}`);
+          shareBtn.appendChild(createShareSvg());
+          actions.appendChild(shareBtn);
+
+          const renameBtn = document.createElement("button");
+          renameBtn.type = "button";
+          renameBtn.className = "folder-btn folder-rename-btn";
+          renameBtn.title = `Rename ${folder.name}`;
+          renameBtn.setAttribute("aria-label", `Rename ${folder.name}`);
+          renameBtn.textContent = "\u270E";
+          actions.appendChild(renameBtn);
+
+          const deleteFolderBtn = document.createElement("button");
+          deleteFolderBtn.type = "button";
+          deleteFolderBtn.className = "folder-btn folder-delete-btn";
+          deleteFolderBtn.title = `Delete ${folder.name}`;
+          deleteFolderBtn.setAttribute("aria-label", `Delete ${folder.name}`);
+          deleteFolderBtn.appendChild(createTrashSvg());
+          actions.appendChild(deleteFolderBtn);
+        }
+
+        header.appendChild(chevron);
+        header.appendChild(nameEl);
+        if (!folder.is_owner && folder.owner_username) {
+          const ownerBadge = document.createElement("span");
+          ownerBadge.className = "shared-badge";
+          ownerBadge.textContent = `@${folder.owner_username}`;
+          header.appendChild(ownerBadge);
+        } else if (folder.is_owner && folder.share_count > 0) {
+          const sharedBadge = document.createElement("span");
+          sharedBadge.className = "shared-badge";
+          sharedBadge.textContent = `Shared (${folder.share_count})`;
+          header.appendChild(sharedBadge);
+        }
+        header.appendChild(countEl);
+        header.appendChild(actions);
+        group.appendChild(header);
+
+        const childrenUl = document.createElement("ul");
+        childrenUl.className = "folder-children";
+        childrenUl.hidden = isFolded;
+
+        if (displayNotes.length === 0) {
+          const emptyChild = document.createElement("li");
+          emptyChild.className = "folder-empty";
+          emptyChild.textContent = "Empty folder";
+          childrenUl.appendChild(emptyChild);
+        } else {
+          for (const note of displayNotes) {
+            childrenUl.appendChild(buildNoteItemEl(note, !folder.is_owner));
+          }
+        }
+
+        group.appendChild(childrenUl);
+        return group;
+      }
+
+      function buildSectionHeaderEl(sectionKey, title, count, isFolded, withDivider) {
+        const li = document.createElement("li");
+        li.className = "sidebar-section-header" + (withDivider ? " sidebar-section-divider" : "");
+        li.dataset.section = sectionKey;
+        li.setAttribute("role", "button");
+        li.setAttribute("aria-expanded", isFolded ? "false" : "true");
+
+        const chevron = document.createElement("span");
+        chevron.className = "sidebar-section-chevron";
+        chevron.textContent = isFolded ? "\u25B8" : "\u25BE";
+
+        const titleEl = document.createElement("span");
+        titleEl.className = "sidebar-section-title";
+        titleEl.textContent = title;
+
+        const countEl = document.createElement("span");
+        countEl.className = "folder-count";
+        countEl.textContent = String(count);
+
+        li.appendChild(chevron);
+        li.appendChild(titleEl);
+        li.appendChild(countEl);
         return li;
       }
 
@@ -2109,12 +2660,17 @@
 
         const query = searchEl.value.trim().toLowerCase();
         const validFolderIds = new Set(folders.map((f) => f.id));
+        const sharedFolderIds = new Set(
+          folders.filter((f) => !f.is_owner || f.share_count > 0).map((f) => f.id)
+        );
         const notesByFolder = new Map();
-        const rootNotes = [];
+        const myRootNotes = [];
+        const sharedNotes = [];
 
         for (const note of notes) {
           const matchesQuery = !query || note.filename.toLowerCase().includes(query);
-          if (note.folder_id != null && validFolderIds.has(note.folder_id)) {
+          const inValidFolder = note.folder_id != null && validFolderIds.has(note.folder_id);
+          if (inValidFolder) {
             if (!matchesQuery) continue;
             let list = notesByFolder.get(note.folder_id);
             if (!list) {
@@ -2122,115 +2678,82 @@
               notesByFolder.set(note.folder_id, list);
             }
             list.push(note);
+            // If an individual note inside a private folder is directly shared, also surface it in Shared
+            if (note.is_owner && note.share_count > 0 && !sharedFolderIds.has(note.folder_id)) {
+              sharedNotes.push(note);
+            }
           } else if (matchesQuery) {
-            rootNotes.push(note);
+            if (note.is_owner && !(note.share_count > 0)) {
+              myRootNotes.push(note);
+            } else {
+              sharedNotes.push(note);
+            }
           }
         }
+
+        const myFolders = folders.filter((f) => f.is_owner && !(f.share_count > 0));
+        const sharedFolders = folders.filter((f) => !f.is_owner || f.share_count > 0);
+
+        const myFolderEls = [];
+        for (const folder of myFolders) {
+          const el = buildFolderGroupEl(folder, query, notesByFolder);
+          if (el) myFolderEls.push(el);
+        }
+
+        const sharedFolderEls = [];
+        for (const folder of sharedFolders) {
+          const el = buildFolderGroupEl(folder, query, notesByFolder);
+          if (el) sharedFolderEls.push(el);
+        }
+
+        const myTotalCount = myFolderEls.length + myRootNotes.length;
+        const sharedTotalCount = sharedFolderEls.length + sharedNotes.length;
 
         noteListEl.innerHTML = "";
         const fragment = document.createDocumentFragment();
-        let renderedCount = 0;
 
-        for (const folder of folders) {
-          const folderNotes = notesByFolder.get(folder.id) || [];
-          const folderNameMatches = query && folder.name.toLowerCase().includes(query);
-          if (query && folderNotes.length === 0 && !folderNameMatches) {
-            continue;
-          }
-          const displayNotes =
-            folderNameMatches && folderNotes.length === 0
-              ? notes.filter((n) => n.folder_id === folder.id)
-              : folderNotes;
-          const isFolded = !query && foldedFolderIds.has(folder.id);
-
-          const group = document.createElement("li");
-          group.className = "folder-group";
-          group.dataset.folderId = String(folder.id);
-
-          const header = document.createElement("div");
-          header.className = "folder-header";
-          header.setAttribute("role", "button");
-          header.setAttribute("aria-expanded", isFolded ? "false" : "true");
-
-          const chevron = document.createElement("span");
-          chevron.className = "folder-chevron";
-          chevron.textContent = isFolded ? "\u25B8" : "\u25BE";
-
-          const nameEl = document.createElement("span");
-          nameEl.className = "folder-name";
-          nameEl.textContent = folder.name;
-          nameEl.title = folder.name;
-
-          const totalInFolder = notes.filter((n) => n.folder_id === folder.id).length;
-          const countEl = document.createElement("span");
-          countEl.className = "folder-count";
-          countEl.textContent = String(query ? displayNotes.length : totalInFolder);
-
-          const actions = document.createElement("span");
-          actions.className = "folder-actions";
-
-          const addBtn = document.createElement("button");
-          addBtn.type = "button";
-          addBtn.className = "folder-btn folder-add-note-btn";
-          addBtn.title = `New note in ${folder.name}`;
-          addBtn.setAttribute("aria-label", `New note in ${folder.name}`);
-          addBtn.textContent = "+";
-
-          const renameBtn = document.createElement("button");
-          renameBtn.type = "button";
-          renameBtn.className = "folder-btn folder-rename-btn";
-          renameBtn.title = `Rename ${folder.name}`;
-          renameBtn.setAttribute("aria-label", `Rename ${folder.name}`);
-          renameBtn.textContent = "\u270E";
-
-          const deleteFolderBtn = document.createElement("button");
-          deleteFolderBtn.type = "button";
-          deleteFolderBtn.className = "folder-btn folder-delete-btn";
-          deleteFolderBtn.title = `Delete ${folder.name}`;
-          deleteFolderBtn.setAttribute("aria-label", `Delete ${folder.name}`);
-          deleteFolderBtn.appendChild(createTrashSvg());
-
-          actions.appendChild(addBtn);
-          actions.appendChild(renameBtn);
-          actions.appendChild(deleteFolderBtn);
-
-          header.appendChild(chevron);
-          header.appendChild(nameEl);
-          header.appendChild(countEl);
-          header.appendChild(actions);
-          group.appendChild(header);
-
-          const childrenUl = document.createElement("ul");
-          childrenUl.className = "folder-children";
-          childrenUl.hidden = isFolded;
-
-          if (displayNotes.length === 0) {
-            const emptyChild = document.createElement("li");
-            emptyChild.className = "folder-empty";
-            emptyChild.textContent = "Empty folder";
-            childrenUl.appendChild(emptyChild);
-          } else {
-            for (const note of displayNotes) {
-              childrenUl.appendChild(buildNoteItemEl(note));
-            }
-          }
-
-          group.appendChild(childrenUl);
-          fragment.appendChild(group);
-          renderedCount++;
-        }
-
-        for (const note of rootNotes) {
-          fragment.appendChild(buildNoteItemEl(note));
-          renderedCount++;
-        }
-
-        if (renderedCount === 0) {
+        if (query && myTotalCount === 0 && sharedTotalCount === 0) {
           const empty = document.createElement("li");
           empty.className = "note-empty";
-          empty.textContent = query ? "No matching notes" : "No notes";
+          empty.textContent = "No matching notes";
           noteListEl.appendChild(empty);
           return;
+        }
+
+        // Section 1: My Notes (private folders & notes)
+        const mineFolded = !query && foldedSections.has("mine");
+        fragment.appendChild(
+          buildSectionHeaderEl("mine", "My Notes", myTotalCount, mineFolded, false)
+        );
+        if (!mineFolded) {
+          if (myTotalCount === 0) {
+            const emptyMine = document.createElement("li");
+            emptyMine.className = "sidebar-section-empty";
+            emptyMine.textContent = query ? "No matching personal notes" : "No personal notes yet";
+            fragment.appendChild(emptyMine);
+          } else {
+            for (const el of myFolderEls) fragment.appendChild(el);
+            for (const note of myRootNotes) fragment.appendChild(buildNoteItemEl(note, false));
+          }
+        }
+
+        // Section 2: Shared (shared folders & shared notes, always visible)
+        const sharedFolded = !query && foldedSections.has("shared");
+        fragment.appendChild(
+          buildSectionHeaderEl("shared", "Shared", sharedTotalCount, sharedFolded, true)
+        );
+        if (!sharedFolded) {
+          if (sharedTotalCount === 0) {
+            const emptyShared = document.createElement("li");
+            emptyShared.className = "sidebar-section-empty";
+            emptyShared.textContent = query
+              ? "No matching shared items"
+              : "No shared folders or notes";
+            fragment.appendChild(emptyShared);
+          } else {
+            for (const el of sharedFolderEls) fragment.appendChild(el);
+            for (const note of sharedNotes) fragment.appendChild(buildNoteItemEl(note, true));
+          }
         }
 
         noteListEl.appendChild(fragment);
@@ -2239,11 +2762,7 @@
       function applyFolderCreated(folder) {
         if (!folder || !Number.isInteger(folder.id)) return;
         if (folders.some((f) => f.id === folder.id)) return;
-        folders.push({
-          id: folder.id,
-          name: folder.name,
-          created_at: folder.created_at,
-        });
+        folders.push({ ...folder });
         sortFoldersAlpha();
         renderSidebar();
       }
@@ -2252,13 +2771,9 @@
         if (!folder || !Number.isInteger(folder.id)) return;
         const existing = folders.find((f) => f.id === folder.id);
         if (existing) {
-          existing.name = folder.name;
+          Object.assign(existing, folder);
         } else {
-          folders.push({
-            id: folder.id,
-            name: folder.name,
-            created_at: folder.created_at,
-          });
+          folders.push({ ...folder });
         }
         sortFoldersAlpha();
         renderSidebar();
@@ -2268,7 +2783,7 @@
         if (!note || !Number.isInteger(note.id)) return;
         const existing = notes.find((n) => n.id === note.id);
         if (existing) {
-          existing.folder_id = note.folder_id ?? null;
+          Object.assign(existing, note);
         }
         renderSidebar();
       }
@@ -2458,7 +2973,7 @@
 
       function startInlineFolderRename(folderId) {
         const folder = folders.find((f) => f.id === folderId);
-        if (!folder) return;
+        if (!folder || !folder.is_owner) return;
         if (renamingFolderId === folderId) return;
         if (renamingNoteId !== null || renamingFolderId !== null) {
           renamingNoteId = null;
@@ -2530,14 +3045,9 @@
         if (!note || !Number.isInteger(note.id)) return;
         const existing = notes.find((n) => n.id === note.id);
         if (existing) {
-          existing.filename = note.filename;
-          if (note.updated_at) existing.updated_at = note.updated_at;
+          Object.assign(existing, note);
         } else {
-          notes.push({
-            id: note.id,
-            filename: note.filename,
-            updated_at: note.updated_at,
-          });
+          notes.push({ ...note });
           sortNotesNewestFirst();
         }
         renderSidebar();
@@ -2687,12 +3197,7 @@
       function handleRemoteNoteCreated(note) {
         if (!note || !Number.isInteger(note.id)) return;
         if (notes.some((n) => n.id === note.id)) return;
-        notes.push({
-          id: note.id,
-          filename: note.filename,
-          updated_at: note.updated_at,
-          folder_id: note.folder_id ?? null,
-        });
+        notes.push({ ...note });
         sortNotesNewestFirst();
         renderSidebar();
       }
@@ -2706,18 +3211,11 @@
             return;
           }
           filenameChanged = existing.filename !== note.filename;
-          existing.filename = note.filename;
-          existing.updated_at = note.updated_at;
-          if ("folder_id" in note) {
-            existing.folder_id = note.folder_id ?? null;
-          }
+          const { content: _c, ...meta } = note;
+          Object.assign(existing, meta);
         } else {
-          notes.push({
-            id: note.id,
-            filename: note.filename,
-            updated_at: note.updated_at,
-            folder_id: note.folder_id ?? null,
-          });
+          const { content: _c, ...meta } = note;
+          notes.push(meta);
         }
         sortNotesNewestFirst();
         renderSidebar();
@@ -2823,16 +3321,33 @@
       }
 
       function scheduleReconnect() {
-        if (wsReconnectTimer !== null) return;
+        if (!wsShouldReconnect || wsReconnectTimer !== null) return;
         const delay = wsReconnectDelay;
         wsReconnectDelay = Math.min(wsReconnectDelay * 2, WS_RECONNECT_MAX_MS);
         wsReconnectTimer = setTimeout(() => {
           wsReconnectTimer = null;
-          connectWebSocket();
+          if (wsShouldReconnect) connectWebSocket();
         }, delay);
       }
 
+      function disconnectWebSocket() {
+        wsShouldReconnect = false;
+        if (wsReconnectTimer !== null) {
+          clearTimeout(wsReconnectTimer);
+          wsReconnectTimer = null;
+        }
+        const socket = ws;
+        ws = null;
+        rejectPendingRequests("Signed out");
+        if (socket) {
+          try {
+            socket.close();
+          } catch {}
+        }
+      }
+
       function connectWebSocket() {
+        if (!wsShouldReconnect) return;
         if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
           return;
         }
@@ -2861,6 +3376,11 @@
           }
           if (!msg || typeof msg !== "object") return;
 
+          if (msg.type === "error" && msg.code === 401) {
+            showAuthScreen("Your session expired. Please sign in again.");
+            return;
+          }
+
           if (msg.req_id !== undefined && msg.req_id !== null) {
             const key = String(msg.req_id);
             const pending = wsPending.get(key);
@@ -2876,7 +3396,9 @@
             }
           }
 
-          if (msg.type === "note_created" && msg.note) {
+          if (msg.type === "sync_required") {
+            resyncAfterReconnect();
+          } else if (msg.type === "note_created" && msg.note) {
             handleRemoteNoteCreated(msg.note);
           } else if (msg.type === "note_updated" && msg.note) {
             handleRemoteNoteUpdated(msg.note);
@@ -2901,8 +3423,10 @@
           if (ws !== socket) return;
           ws = null;
           rejectPendingRequests("Disconnected");
-          setStatus("Reconnecting...", true);
-          scheduleReconnect();
+          if (wsShouldReconnect) {
+            setStatus("Reconnecting...", true);
+            scheduleReconnect();
+          }
         });
 
         socket.addEventListener("error", () => {
@@ -2983,7 +3507,7 @@
       function saveTabsState() {
         try {
           localStorage.setItem(
-            TABS_STORAGE_KEY,
+            getTabsStorageKey(),
             JSON.stringify({ openTabIds, activeId })
           );
         } catch {}
@@ -2991,7 +3515,7 @@
 
       function restoreTabsState() {
         try {
-          const raw = localStorage.getItem(TABS_STORAGE_KEY);
+          const raw = localStorage.getItem(getTabsStorageKey());
           if (!raw) return null;
           const parsed = JSON.parse(raw);
           if (!parsed || !Array.isArray(parsed.openTabIds)) return null;
@@ -4332,10 +4856,7 @@
         setStatus("Uploading image...");
         try {
           const dataUrl = await readFileAsDataUrl(file);
-          const res = await wsRequest("upload_image", {
-            data: dataUrl,
-            username: DEFAULT_USER,
-          });
+          const res = await wsRequest("upload_image", { data: dataUrl });
           const image = res.image;
           if (image && image.v) {
             imageVersions.set(image.url, String(image.v));
@@ -4382,15 +4903,19 @@
 
         setStatus("Saving image...");
         try {
-          const payload = local
-            ? { data: dataUrl, username: local.username, replace: local.filename }
-            : { data: dataUrl, username: DEFAULT_USER };
+          const canReplaceOwn =
+            local &&
+            currentUser &&
+            local.username.toLowerCase() === currentUser.username.toLowerCase();
+          const payload = canReplaceOwn
+            ? { data: dataUrl, replace: local.filename }
+            : { data: dataUrl };
           const res = await wsRequest("upload_image", payload);
           const image = res.image;
           if (image.v) {
             imageVersions.set(image.url, String(image.v));
           }
-          if (local) {
+          if (canReplaceOwn) {
             refreshImagesForUrl(image.url);
           } else {
             imgEl.dataset.cleanSrc = image.url;
@@ -4819,12 +5344,129 @@
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          if (!imageUploadModalEl.hidden) {
+          if (!shareModalEl.hidden) {
+            closeShareModal();
+          } else if (!imageUploadModalEl.hidden) {
             closeImageUploadModal();
           } else if (!imageEditorModalEl.hidden) {
             closeImageEditorModal();
           }
         }
+      });
+
+      // Share modal logic (notes & folders)
+      function setShareFeedback(text, isError = false) {
+        if (!text) {
+          shareFeedbackEl.hidden = true;
+          shareFeedbackEl.textContent = "";
+          return;
+        }
+        shareFeedbackEl.textContent = text;
+        shareFeedbackEl.classList.toggle("error", isError);
+        shareFeedbackEl.hidden = false;
+      }
+
+      function renderShareUsers(users) {
+        shareUsersListEl.innerHTML = "";
+        if (!Array.isArray(users) || users.length === 0) {
+          const empty = document.createElement("li");
+          empty.className = "share-empty";
+          empty.textContent = "Not shared with anyone yet.";
+          shareUsersListEl.appendChild(empty);
+          return;
+        }
+        const frag = document.createDocumentFragment();
+        for (const u of users) {
+          const li = document.createElement("li");
+          li.className = "share-row";
+          const nameSpan = document.createElement("span");
+          nameSpan.textContent = `@${u.username}`;
+          const rmBtn = document.createElement("button");
+          rmBtn.type = "button";
+          rmBtn.className = "btn btn-sm";
+          rmBtn.dataset.unshareUsername = u.username;
+          rmBtn.textContent = "Remove";
+          li.appendChild(nameSpan);
+          li.appendChild(rmBtn);
+          frag.appendChild(li);
+        }
+        shareUsersListEl.appendChild(frag);
+      }
+
+      function closeShareModal() {
+        shareTarget = null;
+        shareModalEl.hidden = true;
+        shareUsernameInputEl.value = "";
+        setShareFeedback("");
+      }
+
+      async function openShareModal(kind, id, title) {
+        shareTarget = { kind, id, title };
+        shareModalTitleEl.textContent =
+          kind === "folder" ? `Share folder "${title}"` : `Share note "${title}"`;
+        shareModalDescEl.textContent =
+          kind === "folder"
+            ? "Users added here can view and collaborate on all notes inside this folder."
+            : "Users added here can view and collaborate on this note.";
+        shareUsernameInputEl.value = "";
+        setShareFeedback("");
+        shareUsersListEl.innerHTML = "";
+        shareModalEl.hidden = false;
+        shareUsernameInputEl.focus();
+
+        try {
+          const res = await wsRequest(
+            kind === "folder" ? "get_folder_shares" : "get_note_shares",
+            { id }
+          );
+          if (shareTarget && shareTarget.kind === kind && shareTarget.id === id) {
+            renderShareUsers(res.users);
+          }
+        } catch (err) {
+          setShareFeedback(err.message || "Failed to load sharing list", true);
+        }
+      }
+
+      shareAddFormEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!shareTarget) return;
+        const username = shareUsernameInputEl.value.trim();
+        if (!username) return;
+        setShareFeedback("");
+        try {
+          const res = await wsRequest(
+            shareTarget.kind === "folder" ? "share_folder" : "share_note",
+            { id: shareTarget.id, username }
+          );
+          shareUsernameInputEl.value = "";
+          renderShareUsers(res.users);
+          setShareFeedback(`Shared with @${username}`);
+        } catch (err) {
+          setShareFeedback(err.message || "Could not share", true);
+        }
+      });
+
+      shareUsersListEl.addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-unshare-username]");
+        if (!btn || !shareTarget) return;
+        const username = btn.dataset.unshareUsername;
+        setShareFeedback("");
+        try {
+          const res = await wsRequest(
+            shareTarget.kind === "folder" ? "unshare_folder" : "unshare_note",
+            { id: shareTarget.id, username }
+          );
+          renderShareUsers(res.users);
+          setShareFeedback(`Removed @${username}`);
+        } catch (err) {
+          setShareFeedback(err.message || "Could not remove user", true);
+        }
+      });
+
+      shareModalCloseBtn.addEventListener("click", closeShareModal);
+      shareModalDoneBtn.addEventListener("click", closeShareModal);
+      shareModalEl.addEventListener("click", (e) => {
+        if (e.target === shareModalEl) closeShareModal();
       });
 
       // Drag-and-drop image files directly onto editor or preview
@@ -4852,12 +5494,29 @@
       noteListEl.addEventListener("click", (e) => {
         if (e.target.closest(".note-rename-input")) return;
 
+        const sectionHeader = e.target.closest(".sidebar-section-header");
+        if (sectionHeader) {
+          const sec = sectionHeader.dataset.section;
+          if (sec) toggleSidebarSection(sec);
+          return;
+        }
+
         const addInFolderBtn = e.target.closest(".folder-add-note-btn");
         if (addInFolderBtn) {
           e.stopPropagation();
           const group = addInFolderBtn.closest(".folder-group");
           const fid = group ? Number(group.dataset.folderId) : NaN;
           if (Number.isInteger(fid)) handleNewNote(fid);
+          return;
+        }
+
+        const shareFolderBtn = e.target.closest(".folder-share-btn");
+        if (shareFolderBtn) {
+          e.stopPropagation();
+          const group = shareFolderBtn.closest(".folder-group");
+          const fid = group ? Number(group.dataset.folderId) : NaN;
+          const folder = folders.find((f) => f.id === fid);
+          if (folder) openShareModal("folder", folder.id, folder.name);
           return;
         }
 
@@ -4884,6 +5543,16 @@
           const group = folderHeader.closest(".folder-group");
           const fid = group ? Number(group.dataset.folderId) : NaN;
           if (Number.isInteger(fid)) toggleFolderFold(fid);
+          return;
+        }
+
+        const shareNoteBtn = e.target.closest(".note-share-btn");
+        if (shareNoteBtn) {
+          e.stopPropagation();
+          const item = shareNoteBtn.closest(".note-item");
+          const id = item ? Number(item.dataset.id) : NaN;
+          const note = notes.find((n) => n.id === id);
+          if (note) openShareModal("note", note.id, note.filename);
           return;
         }
 
@@ -5060,6 +5729,108 @@
       exportBtn.addEventListener("click", handleExport);
       window.addEventListener("pagehide", flushOnUnload);
 
+      // Auth screen & session lifecycle
+      function setAuthError(msg) {
+        if (!msg) {
+          authErrorEl.hidden = true;
+          authErrorEl.textContent = "";
+          return;
+        }
+        authErrorEl.textContent = msg;
+        authErrorEl.hidden = false;
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode === "register" ? "register" : "login";
+        const isReg = authMode === "register";
+        authTabLoginBtn.classList.toggle("active", !isReg);
+        authTabRegisterBtn.classList.toggle("active", isReg);
+        authTabLoginBtn.setAttribute("aria-selected", !isReg ? "true" : "false");
+        authTabRegisterBtn.setAttribute("aria-selected", isReg ? "true" : "false");
+        authPasswordEl.setAttribute("autocomplete", isReg ? "new-password" : "current-password");
+        authSubmitBtn.textContent = isReg ? "Create Account" : "Sign In";
+        setAuthError("");
+      }
+
+      function showAuthScreen(errorMsg = "") {
+        disconnectWebSocket();
+        closeShareModal();
+        closeImageUploadModal();
+        closeImageEditorModal();
+        currentUser = null;
+        wsInitialized = false;
+        wsInitializing = false;
+        notes = [];
+        folders = [];
+        openTabIds = [];
+        tabDocs.clear();
+        activeId = null;
+        dirty = false;
+        searchEl.value = "";
+        appShellEl.hidden = true;
+        authScreenEl.hidden = false;
+        document.title = "Notes — Sign In";
+        setAuthError(errorMsg);
+        authUsernameEl.focus();
+      }
+
+      function enterAuthenticatedSession(user) {
+        currentUser = user;
+        currentUsernameEl.textContent = `@${user.username}`;
+        imageDropzoneSubEl.textContent = `PNG, JPEG, GIF, or WebP (max 10 MB) — saved to /images/${user.username}/`;
+        loadFoldedFoldersForUser();
+        authPasswordEl.value = "";
+        setAuthError("");
+        authScreenEl.hidden = true;
+        appShellEl.hidden = false;
+        wsInitialized = false;
+        wsInitializing = false;
+        wsShouldReconnect = true;
+        applyLayout();
+        setStatus("Connecting...");
+        connectWebSocket();
+      }
+
+      authTabLoginBtn.addEventListener("click", () => setAuthMode("login"));
+      authTabRegisterBtn.addEventListener("click", () => setAuthMode("register"));
+
+      authFormEl.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const username = authUsernameEl.value.trim();
+        const password = authPasswordEl.value;
+        if (!username || !password) return;
+        setAuthError("");
+        authSubmitBtn.disabled = true;
+        try {
+          const endpoint =
+            authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.user) {
+            setAuthError(data.error || "Authentication failed");
+            return;
+          }
+          enterAuthenticatedSession(data.user);
+        } catch {
+          setAuthError("Network error. Please try again.");
+        } finally {
+          authSubmitBtn.disabled = false;
+        }
+      });
+
+      logoutBtn.addEventListener("click", async () => {
+        await saveCurrentNote();
+        try {
+          await fetch("/api/auth/logout", { method: "POST" });
+        } catch {}
+        setAuthMode("login");
+        showAuthScreen();
+      });
+
       // Initial load over WebSocket
       async function loadInitialNotes() {
         if (wsInitializing || wsInitialized) return;
@@ -5094,10 +5865,20 @@
         }
       }
 
-      function init() {
+      async function init() {
         applyLayout();
-        setStatus("Connecting...");
-        connectWebSocket();
+        try {
+          const res = await fetch("/api/auth/me");
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.user) {
+              enterAuthenticatedSession(data.user);
+              return;
+            }
+          }
+        } catch {}
+        setAuthMode("login");
+        showAuthScreen();
       }
 
       init();

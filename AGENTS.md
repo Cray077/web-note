@@ -5,7 +5,7 @@ Guidance and persistent context for AI coding agents working on `web-npp`.
 ## Project Summary
 
 `web-npp` is a minimal, self-hosted Markdown notes web app:
-- **Backend:** Single-file Flask + `flask-sock` app (`app.py`) backed by SQLite (`<NOTES_DIR>/notes.db`, WAL mode) for metadata and individual UTF-8 `.md` files (`<NOTES_DIR>/<id>.md`) for content, using WebSocket (`/ws`) for note CRUD and real-time live broadcasts across clients.
+- **Backend:** Single-file Flask + `flask-sock` app (`app.py`) backed by two SQLite WAL databases (`<NOTES_DIR>/users.db` for accounts/sessions and `<NOTES_DIR>/notes.db` for folders/notes/shares) and individual UTF-8 `.md` files (`<NOTES_DIR>/<id>.md`) for content, using WebSocket (`/ws`) for note CRUD and real-time scoped live broadcasts across clients.
 - **Frontend:** Zero-build single-page app (`static/index.html`, 2,599 lines) with vanilla JS/CSS and locally vendored libraries (`CodeMirror 5.65.16`, `marked 18.2.1`, `DOMPurify 3.4.18`, `turndown 7.2.5`, `turndown-plugin-gfm 1.0.2`).
 - **UI capabilities:** Sidebar with client-side search & `.zip` export, multi-tab bar (`×` closes tab only, `+` creates new note), collapsible sidebar/editor/preview panes, CodeMirror 5 source editor with smart Markdown typing, and an editable live preview with two-way Markdown sync, `/` slash commands, and interactive typed tables.
 

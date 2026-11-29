@@ -1,6 +1,6 @@
 # API & WebSocket Reference
 
-All endpoints are defined in `app.py`. Note listing, loading, creation, saving, and real-time broadcasts run over a persistent WebSocket (`/ws`). HTTP routes are reserved for serving the SPA (`GET /`), static vendor assets (`/static/...`), and binary `.zip` archive download (`GET /api/export`). There is no built-in authentication layer.
+All endpoints are defined in `app.py`. Authentication uses server-side session tokens stored in SQLite (`sessions` table) and delivered via an `HttpOnly; SameSite=Lax` cookie (`webnote_session`). Note CRUD, folders, sharing, image uploads, and scoped real-time broadcasts run over `/ws` (which requires an authenticated session).
 
 ## Endpoint Summary
 
@@ -8,9 +8,13 @@ All endpoints are defined in `app.py`. Note listing, loading, creation, saving, 
 | --- | --- | --- | --- |
 | `GET` | `/` | `index` | Serve the single-page app (`static/index.html`) |
 | `GET` | `/static/<path>` | Flask built-in | Serve vendored JS/CSS assets under `static/` |
-| `WS` | `/ws` | `ws_endpoint` | Bidirectional JSON WebSocket for note CRUD, image uploads & live updates |
-| `GET` | `/images/<username>/<filename>` | `serve_user_image` | Serve an uploaded user image from `<IMAGES_DIR>/<username>/<filename>` |
-| `GET` | `/api/export` | `export_notes` | Download all notes and uploaded images as a single `.zip` archive |
+| `POST` | `/api/auth/register` | `auth_register` | Create user account (salted password hash) and set session cookie |
+| `POST` | `/api/auth/login` | `auth_login` | Verify username/password and set session cookie |
+| `POST` | `/api/auth/logout` | `auth_logout` | Delete session row and clear cookie |
+| `GET` | `/api/auth/me` | `auth_me` | Return current authenticated user (`401` if unauthenticated) |
+| `WS` | `/ws` | `ws_endpoint` | Authenticated JSON WebSocket for user-scoped notes, folders, sharing & images |
+| `GET` | `/images/<username>/<filename>` | `serve_user_image` | Serve an uploaded user image (requires auth) |
+| `GET` | `/api/export` | `export_notes` | Download the signed-in user's accessible notes & images as `<username>-notes.zip` |
 
 ---
 
@@ -45,10 +49,10 @@ All frames are UTF-8 JSON objects with a `"type"` field. Client requests may inc
     "type": "notes_list",
     "req_id": "1",
     "notes": [
-      {"id": 4, "filename": "TODO", "updated_at": "2026-11-25T14:30:00.123456Z", "folder_id": 1}
+      {"id": 4, "filename": "TODO", "created_at": 1795847100, "updated_at": 1795847157, "folder_id": 1}
     ],
     "folders": [
-      {"id": 1, "name": "Work", "created_at": "2026-11-25T14:25:00.000000Z"}
+      {"id": 1, "name": "Work", "created_at": 1795847000, "updated_at": 1795847000}
     ]
   }
   ```
@@ -189,6 +193,14 @@ Deletes a folder from SQLite. When `delete_notes` is `true`, also deletes all no
 - **Client → Server:** `{"type": "delete_folder", "req_id": "11", "id": 1, "delete_notes": true}`
 - **Server → Sender & Other Clients (`folder_deleted`):** `{"type": "folder_deleted", "id": 1, "deleted_note_ids": [5, 6]}`
 - **Errors:** `code: 400` (`Invalid folder id`), `code: 404` (`Folder not found`).
+
+### `get_note_shares` / `share_note` / `unshare_note`
+
+Owner-only operations to list, add, or remove shared users on a note by `username`. Replies with `{"type": "note_shares", "note_id": <id>, "users": [{"id", "username"}]}`. Sharing sends `sync_required` to the target user; unsharing sends `note_deleted` if the target no longer has access via a shared folder.
+
+### `get_folder_shares` / `share_folder` / `unshare_folder`
+
+Owner-only operations to list, add, or remove shared users on a folder by `username`. Replies with `{"type": "folder_shares", "folder_id": <id>, "users": [{"id", "username"}]}` and sends `sync_required` to the target user so the shared folder and all notes inside it appear or disappear live.
 
 ### `upload_image`
 
